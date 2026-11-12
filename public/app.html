@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexillus AI — Social Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;700;800&family=Montserrat:wght@600;800&family=Playfair+Display:wght@600;800&family=DM+Sans:wght@500;700&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">NEXILLUS <b>AI</b></div>
+    <nav class="nav" id="nav">
+      <button class="active" data-nav="dashboard"><span class="ico">⌂</span>Tableau de bord</button>
+      <button data-nav="clients"><span class="ico">♧</span>Clients</button>
+      <button data-nav="posts"><span class="ico">▱</span>Publications</button>
+      <button data-nav="products"><span class="ico">▦</span>Produits &amp; services</button>
+      <button data-nav="ai"><span class="ico">✧</span>Assistant IA</button>
+      <button data-nav="profile"><span class="ico">◐</span>Profil de marque</button>
+      <button data-nav="settings"><span class="ico">⚙</span>Paramètres</button>
+    </nav>
+    <div class="upgrade">
+      <div class="spark">✦</div>
+      <h3>Créé par<br>l’IA</h3>
+      <p>Textes et visuels uniques générés pour chaque client.</p>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal" id="modal"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script src="/templates.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

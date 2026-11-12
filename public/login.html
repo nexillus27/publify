@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion — Nexillus AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Inter,Arial,sans-serif;color:#101028;
+background:radial-gradient(ellipse at 15% 90%,#32117b 0%,transparent 45%),radial-gradient(ellipse at 90% 0%,#6a25f6 0%,transparent 40%),linear-gradient(165deg,#0d0c1e,#15102e 68%,#090916)}
+.card{width:min(440px,100%);background:#fff;border-radius:28px;padding:34px;box-shadow:0 30px 100px #10072880}
+.logo{font-size:25px;letter-spacing:-1.4px;font-weight:900;text-decoration:none;color:inherit;display:inline-block;margin-bottom:22px}
+.logo b{background:#101019;color:#fff;font-size:.78em;border-radius:5px;padding:2px 5px;letter-spacing:-1px}
+h1{font-size:26px;letter-spacing:-1px;margin:0 0 6px}
+p.sub{color:#626477;font-size:14px;margin:0 0 20px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:750;margin:14px 0 6px}
+input{width:100%;border:1px solid #dfd9ec;border-radius:12px;padding:13px;font:inherit;outline-color:#7b32f2}
+button{width:100%;margin-top:22px;border:0;border-radius:15px;padding:16px;font:inherit;font-weight:750;color:#fff;cursor:pointer;background:linear-gradient(110deg,#d52bee,#5013ed);box-shadow:0 12px 25px #8d26ef28}
+button:disabled{opacity:.6;cursor:wait}
+.err{background:#fde4e4;color:#b3202a;border-radius:12px;padding:11px 13px;font-size:13px;margin-top:14px;display:none}
+.back{display:block;text-align:center;margin-top:18px;font-size:13px;color:#626477;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <a class="logo" href="/">NEXILLUS <b>AI</b></a>
+  <h1 id="title">…</h1>
+  <p class="sub" id="sub"></p>
+  <form id="f" hidden>
+    <div id="nameRow"><label>Nom</label><input name="name" autocomplete="name" placeholder="Votre nom"></div>
+    <label>E-mail</label><input name="email" type="email" required autocomplete="username" placeholder="vous@exemple.com">
+    <label>Mot de passe</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 caractères minimum">
+    <div class="err" id="err"></div>
+    <button id="go" type="submit">Continuer</button>
+  </form>
+  <a class="back" href="/">← Retour au site</a>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+let configured = true;
+(async () => {
+  const s = await (await fetch('/api/auth/status')).json();
+  if (s.user) return (location.href = '/app');
+  configured = s.configured;
+  $('#title').textContent = configured ? 'Connexion' : 'Créer votre compte administrateur';
+  $('#sub').textContent = configured ? 'Accédez à votre espace Nexillus AI.' : 'Première utilisation : choisissez vos identifiants. Ce compte aura accès à toute la plateforme.';
+  $('#nameRow').hidden = configured;
+  $('#go').textContent = configured ? 'Se connecter' : 'Créer le compte et entrer';
+  $('#f').querySelector('[name=password]').autocomplete = configured ? 'current-password' : 'new-password';
+  $('#f').hidden = false;
+})();
+$('#f').onsubmit = async (e) => {
+  e.preventDefault();
+  const b = $('#go'), err = $('#err');
+  err.style.display = 'none';
+  b.disabled = true;
+  const body = Object.fromEntries(new FormData(e.target));
+  const r = await fetch('/api/auth/' + (configured ? 'login' : 'setup'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (r.ok) return (location.href = '/app');
+  err.textContent = j.error || 'Erreur';
+  err.style.display = 'block';
+  b.disabled = false;
+};
+</script>
+</body>
+</html>
